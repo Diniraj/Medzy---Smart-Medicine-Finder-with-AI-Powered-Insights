@@ -1,4 +1,4 @@
-# 🧠 Medzy - Smart Medicine Finder with AI-Powered Insights
+# 🧠 Medzy - Smart Medicine Finder with AI-Powered Insights(Hackathon Project-Axiom SJB 2025) 
 
 ## 🆕 Latest Updates
 
