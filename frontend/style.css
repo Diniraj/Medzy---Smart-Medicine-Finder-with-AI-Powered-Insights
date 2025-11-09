@@ -1,0 +1,74 @@
+/* Minimal Custom Styles - Tailwind handles most styling */
+
+/* Leaflet Map Styles */
+.leaflet-container {
+    background: #e0e0e0;
+    z-index: 1;
+}
+
+/* Dark mode map background */
+.dark .leaflet-container {
+    background: #1f2937;
+}
+
+/* Custom marker styles */
+.user-marker {
+    background: transparent !important;
+    border: none !important;
+}
+
+.pharmacy-marker {
+    background: transparent !important;
+    border: none !important;
+}
+
+/* Smooth transitions */
+* {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.dark ::-webkit-scrollbar-track {
+    background: #374151;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: #6b7280;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+/* Radius button active state */
+.radius-btn.active {
+    background-color: rgb(243 232 255) !important; /* purple-100 */
+    border-color: rgb(168 85 247) !important; /* purple-500 */
+    color: rgb(126 34 206) !important; /* purple-700 */
+}
+
+.dark .radius-btn.active {
+    background-color: rgb(76 29 149) !important; /* purple-900 */
+    border-color: rgb(168 85 247) !important; /* purple-500 */
+    color: rgb(196 181 253) !important; /* purple-300 */
+}

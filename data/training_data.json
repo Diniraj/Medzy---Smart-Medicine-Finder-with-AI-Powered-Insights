@@ -1,0 +1,466 @@
+{
+  "training_examples": [
+    {
+      "text": "Rx Betaloc 100 mg 1 tablet BID",
+      "medicines": [
+        {
+          "drug": "metoprolol",
+          "strength": "100mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "BID"
+        }
+      ]
+    },
+    {
+      "text": "Dorzolamide 10 mg 1 tablet BID",
+      "medicines": [
+        {
+          "drug": "dorzolamide",
+          "strength": "10mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "BID"
+        }
+      ]
+    },
+    {
+      "text": "Cimetidine 50 mg 2 tablets TID",
+      "medicines": [
+        {
+          "drug": "cimetidine",
+          "strength": "50mg",
+          "form": "tablet",
+          "quantity": "2 tablets",
+          "frequency": "TID"
+        }
+      ]
+    },
+    {
+      "text": "Oxprenolol 50 mg 1 tablet QD",
+      "medicines": [
+        {
+          "drug": "oxprenolol",
+          "strength": "50mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "QD"
+        }
+      ]
+    },
+    {
+      "text": "Paracetamol 650 mg 1 tablet TDS",
+      "medicines": [
+        {
+          "drug": "paracetamol",
+          "strength": "650mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "TDS"
+        }
+      ]
+    },
+    {
+      "text": "Amoxicillin 500 mg 1 capsule BD",
+      "medicines": [
+        {
+          "drug": "amoxicillin",
+          "strength": "500mg",
+          "form": "capsule",
+          "quantity": "1 capsule",
+          "frequency": "BD"
+        }
+      ]
+    },
+    {
+      "text": "Azithromycin 500 mg 1 tablet OD",
+      "medicines": [
+        {
+          "drug": "azithromycin",
+          "strength": "500mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        }
+      ]
+    },
+    {
+      "text": "Dolo-650 1 tablet TDS",
+      "medicines": [
+        {
+          "drug": "paracetamol",
+          "strength": "650mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "TDS"
+        }
+      ]
+    },
+    {
+      "text": "Crocin 500 mg 2 tablets BD",
+      "medicines": [
+        {
+          "drug": "paracetamol",
+          "strength": "500mg",
+          "form": "tablet",
+          "quantity": "2 tablets",
+          "frequency": "BD"
+        }
+      ]
+    },
+    {
+      "text": "Metformin 500 mg 1 tablet BD",
+      "medicines": [
+        {
+          "drug": "metformin",
+          "strength": "500mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "BD"
+        }
+      ]
+    },
+    {
+      "text": "Atorvastatin 10 mg 1 tablet OD",
+      "medicines": [
+        {
+          "drug": "atorvastatin",
+          "strength": "10mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        }
+      ]
+    },
+    {
+      "text": "Omeprazole 20 mg 1 capsule BD",
+      "medicines": [
+        {
+          "drug": "omeprazole",
+          "strength": "20mg",
+          "form": "capsule",
+          "quantity": "1 capsule",
+          "frequency": "BD"
+        }
+      ]
+    },
+    {
+      "text": "Cetirizine 10 mg 1 tablet OD",
+      "medicines": [
+        {
+          "drug": "cetirizine",
+          "strength": "10mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        }
+      ]
+    },
+    {
+      "text": "Amlodipine 5 mg 1 tablet OD",
+      "medicines": [
+        {
+          "drug": "amlodipine",
+          "strength": "5mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        }
+      ]
+    },
+    {
+      "text": "Rx\nBetaloc 100 mg 1 tablet BID\nDorzolamide 10 mg 1 tablet BID\nCimetidine 50 mg 2 tablets TID",
+      "medicines": [
+        {
+          "drug": "metoprolol",
+          "strength": "100mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "BID"
+        },
+        {
+          "drug": "dorzolamide",
+          "strength": "10mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "BID"
+        },
+        {
+          "drug": "cimetidine",
+          "strength": "50mg",
+          "form": "tablet",
+          "quantity": "2 tablets",
+          "frequency": "TID"
+        }
+      ]
+    },
+    {
+      "text": "Metformin 500 mg 1 tablet BD after meals",
+      "medicines": [
+        {
+          "drug": "metformin",
+          "strength": "500mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "BD"
+        }
+      ]
+    },
+    {
+      "text": "Atorvastatin 10 mg 1 tablet OD at bedtime",
+      "medicines": [
+        {
+          "drug": "atorvastatin",
+          "strength": "10mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        }
+      ]
+    },
+    {
+      "text": "Omeprazole 20 mg 1 capsule BD before food",
+      "medicines": [
+        {
+          "drug": "omeprazole",
+          "strength": "20mg",
+          "form": "capsule",
+          "quantity": "1 capsule",
+          "frequency": "BD"
+        }
+      ]
+    },
+    {
+      "text": "Cetirizine 10 mg 1 tablet OD",
+      "medicines": [
+        {
+          "drug": "cetirizine",
+          "strength": "10mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        }
+      ]
+    },
+    {
+      "text": "Amlodipine 5 mg 1 tablet OD",
+      "medicines": [
+        {
+          "drug": "amlodipine",
+          "strength": "5mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        }
+      ]
+    },
+    {
+      "text": "Rx\nLosartan 50 mg 1 tablet OD\nHydrochlorothiazide 12.5 mg 1 tablet OD",
+      "medicines": [
+        {
+          "drug": "losartan",
+          "strength": "50mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        },
+        {
+          "drug": "hydrochlorothiazide",
+          "strength": "12.5mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        }
+      ]
+    },
+    {
+      "text": "Ciprofloxacin 500 mg 1 tablet BD for 5 days",
+      "medicines": [
+        {
+          "drug": "ciprofloxacin",
+          "strength": "500mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "BD"
+        }
+      ]
+    },
+    {
+      "text": "Doxycycline 100 mg 1 capsule BD",
+      "medicines": [
+        {
+          "drug": "doxycycline",
+          "strength": "100mg",
+          "form": "capsule",
+          "quantity": "1 capsule",
+          "frequency": "BD"
+        }
+      ]
+    },
+    {
+      "text": "Levothyroxine 50 mcg 1 tablet OD on empty stomach",
+      "medicines": [
+        {
+          "drug": "levothyroxine",
+          "strength": "50mcg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        }
+      ]
+    },
+    {
+      "text": "Warfarin 5 mg 1 tablet OD",
+      "medicines": [
+        {
+          "drug": "warfarin",
+          "strength": "5mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        }
+      ]
+    },
+    {
+      "text": "Metformin 500 mg 1 tablet BD after meals",
+      "medicines": [
+        {
+          "drug": "metformin",
+          "strength": "500mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "BD"
+        }
+      ]
+    },
+    {
+      "text": "Atorvastatin 10 mg 1 tablet OD at bedtime",
+      "medicines": [
+        {
+          "drug": "atorvastatin",
+          "strength": "10mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        }
+      ]
+    },
+    {
+      "text": "Omeprazole 20 mg 1 capsule BD before food",
+      "medicines": [
+        {
+          "drug": "omeprazole",
+          "strength": "20mg",
+          "form": "capsule",
+          "quantity": "1 capsule",
+          "frequency": "BD"
+        }
+      ]
+    },
+    {
+      "text": "Cetirizine 10 mg 1 tablet OD",
+      "medicines": [
+        {
+          "drug": "cetirizine",
+          "strength": "10mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        }
+      ]
+    },
+    {
+      "text": "Amlodipine 5 mg 1 tablet OD",
+      "medicines": [
+        {
+          "drug": "amlodipine",
+          "strength": "5mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        }
+      ]
+    },
+    {
+      "text": "Rx\nLosartan 50 mg 1 tablet OD\nHydrochlorothiazide 12.5 mg 1 tablet OD",
+      "medicines": [
+        {
+          "drug": "losartan",
+          "strength": "50mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        },
+        {
+          "drug": "hydrochlorothiazide",
+          "strength": "12.5mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        }
+      ]
+    },
+    {
+      "text": "Ciprofloxacin 500 mg 1 tablet BD for 5 days",
+      "medicines": [
+        {
+          "drug": "ciprofloxacin",
+          "strength": "500mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "BD"
+        }
+      ]
+    },
+    {
+      "text": "Doxycycline 100 mg 1 capsule BD",
+      "medicines": [
+        {
+          "drug": "doxycycline",
+          "strength": "100mg",
+          "form": "capsule",
+          "quantity": "1 capsule",
+          "frequency": "BD"
+        }
+      ]
+    },
+    {
+      "text": "Levothyroxine 50 mcg 1 tablet OD on empty stomach",
+      "medicines": [
+        {
+          "drug": "levothyroxine",
+          "strength": "50mcg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        }
+      ]
+    },
+    {
+      "text": "Warfarin 5 mg 1 tablet OD",
+      "medicines": [
+        {
+          "drug": "warfarin",
+          "strength": "5mg",
+          "form": "tablet",
+          "quantity": "1 tablet",
+          "frequency": "OD"
+        }
+      ]
+    }
+  ],
+  "ocr_error_corrections": {
+    "dorzolamizvm": "dorzolamide",
+    "oxprelolt": "oxprenolol",
+    "parocetomol": "paracetamol",
+    "cinetizine": "cetirizine",
+    "amoxicill": "amoxicillin",
+    "metform": "metformin",
+    "atorvastat": "atorvastatin",
+    "omeprazol": "omeprazole",
+    "betaloc": "metoprolol",
+    "dolo": "paracetamol",
+    "crocin": "paracetamol",
+    "calpol": "paracetamol"
+  }
+}

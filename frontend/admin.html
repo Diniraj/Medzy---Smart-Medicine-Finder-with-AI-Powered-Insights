@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Medzy</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <style>
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 transition-colors duration-300 min-h-screen">
+    
+    <!-- Login Section -->
+    <div id="loginSection" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-8 max-w-md w-full">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-2">🔐 Admin Panel</h1>
+                <p class="text-gray-600 dark:text-gray-400">Medzy Management</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Username</label>
+                    <input type="text" id="username" 
+                           class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-purple-500"
+                           placeholder="Enter username">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Password</label>
+                    <input type="password" id="password" 
+                           class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-purple-500"
+                           placeholder="Enter password">
+                </div>
+                <button onclick="login()" 
+                        class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 px-4 rounded-lg font-semibold transition-colors">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div id="loginError" class="text-red-600 dark:text-red-400 text-sm mt-2 text-center"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-800 dark:to-indigo-800 text-white shadow-lg">
+            <div class="container mx-auto px-4 py-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold mb-2">🔐 Admin Panel</h1>
+                        <p class="opacity-90">Manage Pharmacies, Medicines, Users & Reports</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="/" class="bg-white dark:bg-gray-800 text-purple-600 dark:text-purple-300 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                        <button onclick="logout()" 
+                                class="bg-white dark:bg-gray-800 text-purple-600 dark:text-purple-300 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="container mx-auto px-4 py-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm font-medium">Total Pharmacies</p>
+                            <p class="text-3xl font-bold text-gray-800 dark:text-gray-200 mt-2" id="totalPharmacies">0</p>
+                        </div>
+                        <div class="bg-purple-100 dark:bg-purple-900 p-4 rounded-full">
+                            <i class="fas fa-hospital text-purple-600 dark:text-purple-300 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm font-medium">Total Medicines</p>
+                            <p class="text-3xl font-bold text-gray-800 dark:text-gray-200 mt-2" id="totalMedicines">0</p>
+                        </div>
+                        <div class="bg-blue-100 dark:bg-blue-900 p-4 rounded-full">
+                            <i class="fas fa-pills text-blue-600 dark:text-blue-300 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm font-medium">Total Users</p>
+                            <p class="text-3xl font-bold text-gray-800 dark:text-gray-200 mt-2" id="totalUsers">0</p>
+                        </div>
+                        <div class="bg-green-100 dark:bg-green-900 p-4 rounded-full">
+                            <i class="fas fa-users text-green-600 dark:text-green-300 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm font-medium">Database Status</p>
+                            <p class="text-lg font-bold text-green-600 dark:text-green-400 mt-2" id="dbStatus">✓ Connected</p>
+                        </div>
+                        <div class="bg-green-100 dark:bg-green-900 p-4 rounded-full">
+                            <i class="fas fa-database text-green-600 dark:text-green-300 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="container mx-auto px-4 py-6">
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg mb-6">
+                <div class="flex flex-wrap border-b border-gray-200 dark:border-gray-700">
+                    <button onclick="switchTab('pharmacies')" 
+                            class="tab-btn px-6 py-4 font-semibold text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 border-b-2 border-transparent hover:border-purple-500 transition-colors active">
+                        <i class="fas fa-hospital"></i> Pharmacies
+                    </button>
+                    <button onclick="switchTab('users')" 
+                            class="tab-btn px-6 py-4 font-semibold text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 border-b-2 border-transparent hover:border-purple-500 transition-colors">
+                        <i class="fas fa-users"></i> Users
+                    </button>
+                    <button onclick="switchTab('medicines')" 
+                            class="tab-btn px-6 py-4 font-semibold text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 border-b-2 border-transparent hover:border-purple-500 transition-colors">
+                        <i class="fas fa-pills"></i> All Medicines
+                    </button>
+                    <button onclick="switchTab('reports')" 
+                            class="tab-btn px-6 py-4 font-semibold text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 border-b-2 border-transparent hover:border-purple-500 transition-colors">
+                        <i class="fas fa-chart-bar"></i> Reports
+                    </button>
+                    <button onclick="switchTab('ai')" 
+                            class="tab-btn px-6 py-4 font-semibold text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 border-b-2 border-transparent hover:border-purple-500 transition-colors">
+                        <i class="fas fa-robot"></i> AI Health
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pharmacies Tab -->
+            <div id="pharmaciesTab" class="tab-content active">
+                <!-- Find Nearby Pharmacies -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">
+                        <i class="fas fa-search-location"></i> Find & Add Nearby Pharmacies
+                    </h2>
+                    <div class="space-y-4">
+                        <button onclick="getAdminLocation(this)" 
+                                class="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg font-semibold transition-colors">
+                            <i class="fas fa-map-marker-alt"></i> Get My Location
+                        </button>
+                        <div id="adminLocationInfo" class="hidden bg-purple-50 dark:bg-purple-900 p-4 rounded-lg">
+                            <p class="text-sm text-gray-700 dark:text-gray-300"><strong>Location:</strong></p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Lat: <span id="adminLatDisplay">-</span>, Lon: <span id="adminLonDisplay">-</span></p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <input type="number" id="adminLat" placeholder="Latitude" step="any" 
+                                   class="border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                            <input type="number" id="adminLon" placeholder="Longitude" step="any" 
+                                   class="border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                            <input type="number" id="adminRadius" placeholder="Radius (m)" value="5000" 
+                                   class="border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                            <button onclick="findAndAddPharmacies()" 
+                                    class="bg-purple-600 hover:bg-purple-700 text-white py-3 px-4 rounded-lg font-semibold transition-colors">
+                                <i class="fas fa-search"></i> Find & Add
+                            </button>
+                        </div>
+                        <div id="findResults"></div>
+                    </div>
+                </div>
+
+                <!-- Add Pharmacy Manually -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">
+                        <i class="fas fa-plus-circle"></i> Add Pharmacy Manually
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Pharmacy Name *</label>
+                            <input type="text" id="newPharmacyName" placeholder="Enter pharmacy name" 
+                                   class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Phone</label>
+                            <input type="text" id="newPharmacyPhone" placeholder="Enter phone number" 
+                                   class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Latitude *</label>
+                            <input type="number" id="newPharmacyLat" placeholder="Latitude" step="any" 
+                                   class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Longitude *</label>
+                            <input type="number" id="newPharmacyLon" placeholder="Longitude" step="any" 
+                                   class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Address</label>
+                            <input type="text" id="newPharmacyAddress" placeholder="Enter full address" 
+                                   class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                        </div>
+                    </div>
+                    <button onclick="addPharmacyManual()" 
+                            class="mt-4 bg-purple-600 hover:bg-purple-700 text-white py-3 px-6 rounded-lg font-semibold transition-colors">
+                        <i class="fas fa-plus"></i> Add Pharmacy
+                    </button>
+                </div>
+
+                <!-- Pharmacies List -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">
+                        <i class="fas fa-list"></i> All Pharmacies
+                    </h2>
+                    <div id="pharmaciesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div id="usersTab" class="tab-content">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">
+                        <i class="fas fa-user-plus"></i> Add New User
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Username * <span class="text-xs text-gray-500">(min 3 characters)</span></label>
+                            <input type="text" id="newUsername" placeholder="Enter username (min 3 characters)" 
+                                   class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Password * <span class="text-xs text-gray-500">(min 6 characters)</span></label>
+                            <input type="password" id="newPassword" placeholder="Enter password (min 6 characters)" 
+                                   class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email</label>
+                            <input type="email" id="newUserEmail" placeholder="Enter email" 
+                                   class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Role</label>
+                            <select id="newUserRole" 
+                                    onchange="togglePharmacySelection()"
+                                    class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                                <option value="user">User</option>
+                                <option value="pharmacy">Pharmacy Staff</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <div id="pharmacySelectionDiv" class="hidden md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Assign Pharmacy</label>
+                            <select id="newUserPharmacyId" 
+                                    class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                                <option value="">-- Select Pharmacy --</option>
+                            </select>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Required for pharmacy staff</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Full Name</label>
+                            <input type="text" id="newUserName" placeholder="Enter full name" 
+                                   class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Phone</label>
+                            <input type="text" id="newUserPhone" placeholder="Enter phone number" 
+                                   class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                        </div>
+                    </div>
+                    <button onclick="addUser()" 
+                            class="mt-4 bg-purple-600 hover:bg-purple-700 text-white py-3 px-6 rounded-lg font-semibold transition-colors">
+                        <i class="fas fa-plus"></i> Add User
+                    </button>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">
+                        <i class="fas fa-users"></i> All Users
+                    </h2>
+                    <div id="usersList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+            </div>
+
+            <!-- Medicines Tab -->
+            <div id="medicinesTab" class="tab-content">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">
+                        <i class="fas fa-pills"></i> All Medicines
+                    </h2>
+                    <div id="allMedicinesList"></div>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reportsTab" class="tab-content">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">
+                        <i class="fas fa-file-alt"></i> Generate Reports
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <button onclick="generateReport('stock')" 
+                                class="bg-blue-600 hover:bg-blue-700 text-white py-4 px-6 rounded-lg font-semibold transition-colors">
+                            <i class="fas fa-boxes"></i> Stock Report
+                        </button>
+                        <button onclick="generateReport('fairness')" 
+                                class="bg-green-600 hover:bg-green-700 text-white py-4 px-6 rounded-lg font-semibold transition-colors">
+                            <i class="fas fa-balance-scale"></i> Fairness Report
+                        </button>
+                        <button onclick="generateReport('forecast')" 
+                                class="bg-purple-600 hover:bg-purple-700 text-white py-4 px-6 rounded-lg font-semibold transition-colors">
+                            <i class="fas fa-chart-line"></i> Forecast Report
+                        </button>
+                    </div>
+                    <div id="reportsStatus" class="mt-4"></div>
+                </div>
+            </div>
+
+            <!-- AI Health Tab -->
+            <div id="aiTab" class="tab-content">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">
+                        <i class="fas fa-heartbeat"></i> AI System Health
+                    </h2>
+                    <div id="aiHealthStatus" class="space-y-4">
+                        <div class="animate-pulse">
+                            <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://127.0.0.1:8000';
+        let authToken = null;
+
+        // Helper function to handle API calls with auth
+        async function apiCall(url, options = {}) {
+            const headers = {
+                ...(options.headers || {}),
+                'Authorization': `Bearer ${authToken}`,
+                'Content-Type': 'application/json'
+            };
+            
+            if (options.body instanceof FormData) {
+                delete headers['Content-Type'];
+            }
+            
+            const response = await fetch(url, {
+                ...options,
+                headers: headers
+            });
+            
+            if (response.status === 401) {
+                alert('Session expired. Please login again.');
+                logout();
+                return null;
+            }
+            
+            return response;
+        }
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'text-purple-600', 'dark:text-purple-400', 'border-purple-500');
+                btn.classList.add('text-gray-600', 'dark:text-gray-400');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            event.target.classList.add('active', 'text-purple-600', 'dark:text-purple-400', 'border-purple-500');
+            
+            // Load data for the tab
+            if (tabName === 'users') {
+                loadUsers();
+            } else if (tabName === 'medicines') {
+                loadAllMedicines();
+            } else if (tabName === 'pharmacies') {
+                loadPharmacies();
+            } else if (tabName === 'ai') {
+                loadAIHealth();
+            }
+        }
+
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                document.getElementById('loginError').textContent = 'Please enter username and password';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/admin/login`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({username, password})
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    authToken = data.token;
+                    localStorage.setItem('adminToken', authToken);
+                    document.getElementById('loginSection').classList.add('hidden');
+                    document.getElementById('adminPanel').classList.remove('hidden');
+                    document.getElementById('loginError').textContent = '';
+                    loadStats();
+                    loadPharmacies();
+                } else {
+                    const errorData = await response.json().catch(() => ({detail: 'Invalid credentials'}));
+                    document.getElementById('loginError').textContent = errorData.detail || 'Invalid credentials';
+                }
+            } catch (error) {
+                document.getElementById('loginError').textContent = 'Error: ' + error.message;
+            }
+        }
+
+        function logout() {
+            authToken = null;
+            localStorage.removeItem('adminToken');
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('adminPanel').classList.add('hidden');
+        }
+
+        function togglePharmacySelection() {
+            const role = document.getElementById('newUserRole').value;
+            const pharmacyDiv = document.getElementById('pharmacySelectionDiv');
+            if (role === 'pharmacy') {
+                pharmacyDiv.classList.remove('hidden');
+                loadPharmacyOptions();
+            } else {
+                pharmacyDiv.classList.add('hidden');
+            }
+        }
+
+        async function loadPharmacyOptions() {
+            try {
+                const response = await apiCall('/admin/pharmacies');
+                const data = await response.json();
+                const select = document.getElementById('newUserPharmacyId');
+                select.innerHTML = '<option value="">-- Select Pharmacy --</option>';
+                
+                if (data.pharmacies) {
+                    data.pharmacies.forEach(pharmacy => {
+                        const option = document.createElement('option');
+                        option.value = pharmacy.id;
+                        option.textContent = `${pharmacy.name} (${pharmacy.address || 'No address'})`;
+                        select.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading pharmacies:', error);
+            }
+        }
+
+        async function loadStats() {
+            try {
+                const response = await apiCall('/db/status');
+                const dbStatus = await response.json();
+                if (dbStatus.connected) {
+                    document.getElementById('totalPharmacies').textContent = dbStatus.counts?.pharmacies || 0;
+                    document.getElementById('totalMedicines').textContent = dbStatus.counts?.medicines || 0;
+                    document.getElementById('totalUsers').textContent = dbStatus.counts?.users || 0;
+                    document.getElementById('dbStatus').textContent = '✓ Connected';
+                    document.getElementById('dbStatus').className = 'text-lg font-bold text-green-600 dark:text-green-400 mt-2';
+                } else {
+                    document.getElementById('dbStatus').textContent = '✗ Disconnected';
+                    document.getElementById('dbStatus').className = 'text-lg font-bold text-red-600 dark:text-red-400 mt-2';
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+                document.getElementById('dbStatus').textContent = '✗ Error';
+                document.getElementById('dbStatus').className = 'text-lg font-bold text-red-600 dark:text-red-400 mt-2';
+            }
+        }
+
+        function getAdminLocation(btn) {
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Getting location...';
+            btn.disabled = true;
+            
+            if (!navigator.geolocation) {
+                alert('Geolocation is not supported by your browser.');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                return;
+            }
+            
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    
+                    document.getElementById('adminLat').value = lat.toFixed(6);
+                    document.getElementById('adminLon').value = lon.toFixed(6);
+                    document.getElementById('adminLatDisplay').textContent = lat.toFixed(6);
+                    document.getElementById('adminLonDisplay').textContent = lon.toFixed(6);
+                    document.getElementById('adminLocationInfo').classList.remove('hidden');
+                    
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                },
+                (error) => {
+                    alert('Error getting location: ' + error.message);
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            );
+        }
+
+        async function findAndAddPharmacies() {
+            const lat = parseFloat(document.getElementById('adminLat').value);
+            const lon = parseFloat(document.getElementById('adminLon').value);
+            const radius = parseInt(document.getElementById('adminRadius').value);
+            
+            if (!lat || !lon) {
+                alert('Please enter latitude and longitude');
+                return;
+            }
+            
+            try {
+                const response = await apiCall(`${API_BASE}/admin/find-nearby-pharmacies`, {
+                    method: 'POST',
+                    body: JSON.stringify({lat, lon, radius_m: radius, limit: 20})
+                });
+                
+                if (!response) return;
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('findResults').innerHTML = `
+                        <div class="bg-green-100 dark:bg-green-900 p-4 rounded-lg mt-4">
+                            <strong>✅ Success!</strong><br>
+                            Added: ${data.added} pharmacies<br>
+                            Skipped: ${data.skipped} pharmacies
+                        </div>
+                    `;
+                    loadPharmacies();
+                } else {
+                    const errorText = await response.text();
+                    alert('Error: ' + errorText);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function addPharmacyManual() {
+            const name = document.getElementById('newPharmacyName').value;
+            const lat = parseFloat(document.getElementById('newPharmacyLat').value);
+            const lon = parseFloat(document.getElementById('newPharmacyLon').value);
+            const address = document.getElementById('newPharmacyAddress').value;
+            const phone = document.getElementById('newPharmacyPhone').value;
+            
+            if (!name || !lat || !lon) {
+                alert('Please fill pharmacy name, latitude, and longitude');
+                return;
+            }
+            
+            try {
+                const response = await apiCall(`${API_BASE}/admin/add-pharmacy`, {
+                    method: 'POST',
+                    body: JSON.stringify({name, lat, lon, address, phone})
+                });
+                
+                if (!response) return;
+                
+                if (response.ok) {
+                    alert('✅ Pharmacy added successfully!');
+                    document.getElementById('newPharmacyName').value = '';
+                    document.getElementById('newPharmacyLat').value = '';
+                    document.getElementById('newPharmacyLon').value = '';
+                    document.getElementById('newPharmacyAddress').value = '';
+                    document.getElementById('newPharmacyPhone').value = '';
+                    loadPharmacies();
+                } else {
+                    const errorText = await response.text();
+                    alert('Error: ' + errorText);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function loadPharmacies() {
+            if (!authToken) return;
+            
+            try {
+                const response = await apiCall(`${API_BASE}/admin/pharmacies`);
+                if (!response) return;
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    displayPharmacies(data.pharmacies);
+                }
+            } catch (error) {
+                console.error('Error loading pharmacies:', error);
+            }
+        }
+
+        function displayPharmacies(pharmacies) {
+            const container = document.getElementById('pharmaciesList');
+            if (pharmacies.length === 0) {
+                container.innerHTML = '<p class="text-gray-600 dark:text-gray-400">No pharmacies found.</p>';
+                return;
+            }
+            
+            container.innerHTML = pharmacies.map(ph => `
+                <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="font-bold text-lg text-gray-800 dark:text-gray-200">${ph.name || 'Unknown'}</h3>
+                        <button onclick="deletePharmacy('${ph.id}')" 
+                                class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm transition-colors">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                        <i class="fas fa-map-marker-alt"></i> ${ph.address || 'No address'}
+                    </p>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                        <i class="fas fa-phone"></i> ${ph.phone || 'No phone'}
+                    </p>
+                    <p class="text-sm font-semibold text-purple-600 dark:text-purple-400 mb-4">
+                        <i class="fas fa-pills"></i> Medicines: ${ph.medicine_count || 0}
+                    </p>
+                    
+                    <div class="border-t border-gray-200 dark:border-gray-600 pt-4 mt-4">
+                        <h4 class="font-semibold text-gray-700 dark:text-gray-300 mb-2">Add Medicine:</h4>
+                        <div class="space-y-2 mb-4">
+                            <input type="text" id="med_name_${ph.id}" placeholder="Medicine name" 
+                                   class="w-full border border-gray-300 dark:border-gray-600 rounded p-2 text-sm bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200">
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="number" id="med_price_${ph.id}" placeholder="Price" step="0.01" 
+                                       class="border border-gray-300 dark:border-gray-600 rounded p-2 text-sm bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200">
+                                <input type="number" id="med_stock_${ph.id}" placeholder="Stock" 
+                                       class="border border-gray-300 dark:border-gray-600 rounded p-2 text-sm bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200">
+                            </div>
+                            <button onclick="addMedicine('${ph.id}')" 
+                                    class="w-full bg-green-600 hover:bg-green-700 text-white py-2 px-3 rounded text-sm transition-colors">
+                                <i class="fas fa-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 dark:border-gray-600 pt-4 mt-4">
+                        <h4 class="font-semibold text-gray-700 dark:text-gray-300 mb-2">Medicines (${ph.medicines?.length || 0}):</h4>
+                        <div class="max-h-48 overflow-y-auto space-y-2">
+                            ${ph.medicines && ph.medicines.length > 0 ? ph.medicines.map(m => `
+                                <div class="flex justify-between items-center bg-white dark:bg-gray-800 p-2 rounded text-sm">
+                                    <div>
+                                        <span class="font-medium text-gray-800 dark:text-gray-200">${m.drug_name}</span><br>
+                                        <span class="text-green-600 dark:text-green-400">₹${m.price?.toFixed(2)}</span> | 
+                                        <span class="text-${m.stock > 20 ? 'green' : m.stock > 10 ? 'yellow' : 'red'}-600">Stock: ${m.stock}</span>
+                                    </div>
+                                    <button onclick="deleteMedicine('${m.id}')" 
+                                            class="bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded text-xs transition-colors">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            `).join('') : '<p class="text-gray-500 dark:text-gray-400 text-sm italic">No medicines added yet</p>'}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function addMedicine(pharmacyId) {
+            const name = document.getElementById(`med_name_${pharmacyId}`).value;
+            const price = parseFloat(document.getElementById(`med_price_${pharmacyId}`).value);
+            const stock = parseInt(document.getElementById(`med_stock_${pharmacyId}`).value);
+            
+            if (!name || !price || !stock) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            try {
+                const response = await apiCall(`${API_BASE}/admin/add-medicine`, {
+                    method: 'POST',
+                    body: JSON.stringify({pharmacy_id: pharmacyId, drug_name: name, price, stock})
+                });
+                
+                if (!response) return;
+                
+                if (response.ok) {
+                    alert('✅ Medicine added successfully!');
+                    loadPharmacies();
+                    document.getElementById(`med_name_${pharmacyId}`).value = '';
+                    document.getElementById(`med_price_${pharmacyId}`).value = '';
+                    document.getElementById(`med_stock_${pharmacyId}`).value = '';
+                } else {
+                    const errorText = await response.text();
+                    alert('Error: ' + errorText);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function deleteMedicine(medicalId) {
+            if (!confirm('Are you sure you want to delete this medicine?')) return;
+            
+            try {
+                const response = await apiCall(`${API_BASE}/admin/medicine/${medicalId}`, {method: 'DELETE'});
+                if (!response) return;
+                
+                if (response.ok) {
+                    alert('✅ Medicine deleted successfully!');
+                    loadPharmacies();
+                    loadAllMedicines();
+                } else {
+                    const errorText = await response.text();
+                    alert('Error: ' + errorText);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function deletePharmacy(pharmacyId) {
+            if (!confirm('Are you sure? This will delete the pharmacy and all its medicines.')) return;
+            
+            try {
+                const response = await apiCall(`${API_BASE}/admin/pharmacy/${pharmacyId}`, {method: 'DELETE'});
+                if (!response) return;
+                
+                if (response.ok) {
+                    alert('✅ Pharmacy deleted successfully!');
+                    loadPharmacies();
+                    loadAllMedicines();
+                } else {
+                    const errorText = await response.text();
+                    alert('Error: ' + errorText);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function loadUsers() {
+            if (!authToken) return;
+            
+            try {
+                const response = await apiCall(`${API_BASE}/admin/users`);
+                if (!response) return;
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    displayUsers(data.users);
+                }
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        }
+
+        function displayUsers(users) {
+            const container = document.getElementById('usersList');
+            container.innerHTML = users.map(u => `
+                <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
+                    <h3 class="font-bold text-lg text-gray-800 dark:text-gray-200 mb-2">${u.name || u.username}</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-1"><strong>Username:</strong> ${u.username}</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-1"><strong>Email:</strong> ${u.email || 'N/A'}</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-1">
+                        <strong>Role:</strong> 
+                        <span class="px-2 py-1 rounded text-xs ${u.role === 'admin' ? 'bg-purple-600' : 'bg-green-600'} text-white">${u.role}</span>
+                    </p>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-4"><strong>Phone:</strong> ${u.phone || 'N/A'}</p>
+                    <button onclick="deleteUser('${u.id}')" 
+                            class="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-3 rounded text-sm transition-colors ${u.username === 'admin' ? 'opacity-50 cursor-not-allowed' : ''}"
+                            ${u.username === 'admin' ? 'disabled' : ''}>
+                        <i class="fas fa-trash"></i> Delete User
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        async function addUser() {
+            const username = document.getElementById('newUsername').value;
+            const password = document.getElementById('newPassword').value;
+            const email = document.getElementById('newUserEmail').value;
+            const role = document.getElementById('newUserRole').value;
+            const name = document.getElementById('newUserName').value;
+            const phone = document.getElementById('newUserPhone').value;
+            const pharmacyId = document.getElementById('newUserPharmacyId')?.value || '';
+            
+            if (!username || !password) {
+                alert('Please fill username and password');
+                return;
+            }
+            
+            // Client-side validation
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long');
+                return;
+            }
+            
+            if (username.length < 3) {
+                alert('Username must be at least 3 characters long');
+                return;
+            }
+            
+            // Validate pharmacy selection for pharmacy staff
+            if (role === 'pharmacy' && !pharmacyId) {
+                alert('Please select a pharmacy for pharmacy staff');
+                return;
+            }
+            
+            try {
+                const response = await apiCall(`${API_BASE}/admin/add-user`, {
+                    method: 'POST',
+                    body: JSON.stringify({username, password, email, role, name, phone, pharmacy_id: pharmacyId})
+                });
+                
+                if (!response) return;
+                
+                if (response.ok) {
+                    alert('✅ User added successfully!');
+                    document.getElementById('newUsername').value = '';
+                    document.getElementById('newPassword').value = '';
+                    document.getElementById('newUserEmail').value = '';
+                    document.getElementById('newUserRole').value = 'user';
+                    document.getElementById('newUserName').value = '';
+                    document.getElementById('newUserPhone').value = '';
+                    if (document.getElementById('newUserPharmacyId')) {
+                        document.getElementById('newUserPharmacyId').value = '';
+                        document.getElementById('pharmacySelectionDiv').classList.add('hidden');
+                    }
+                    loadUsers();
+                } else {
+                    try {
+                        const errorData = await response.json();
+                        // Handle Pydantic validation errors
+                        if (errorData.detail) {
+                            let errorMessage = '❌ Error creating user:\n\n';
+                            if (Array.isArray(errorData.detail)) {
+                                // Pydantic validation errors
+                                errorData.detail.forEach(err => {
+                                    const field = err.loc && err.loc.length > 1 ? err.loc[err.loc.length - 1] : (err.loc ? err.loc[0] : 'unknown');
+                                    const fieldName = field.charAt(0).toUpperCase() + field.slice(1);
+                                    errorMessage += `• ${fieldName}: ${err.msg || err.message || 'Invalid value'}\n`;
+                                });
+                            } else if (typeof errorData.detail === 'string') {
+                                errorMessage = errorData.detail;
+                            } else {
+                                errorMessage += JSON.stringify(errorData.detail);
+                            }
+                            alert(errorMessage);
+                        } else {
+                            alert('❌ Error: ' + (errorData.message || JSON.stringify(errorData)));
+                        }
+                    } catch (parseError) {
+                        // If JSON parsing fails, try text
+                        const errorText = await response.text();
+                        alert('❌ Error: ' + errorText);
+                    }
+                }
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+        }
+
+        async function deleteUser(userId) {
+            if (!confirm('Are you sure you want to delete this user?')) return;
+            
+            try {
+                const response = await apiCall(`${API_BASE}/admin/user/${userId}`, {method: 'DELETE'});
+                if (!response) return;
+                
+                if (response.ok) {
+                    alert('✅ User deleted successfully!');
+                    loadUsers();
+                } else {
+                    const errorText = await response.text();
+                    alert('Error: ' + errorText);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function loadAllMedicines() {
+            if (!authToken) return;
+            
+            try {
+                const response = await apiCall(`${API_BASE}/admin/medicines`);
+                if (!response) return;
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    displayAllMedicines(data.medicines);
+                }
+            } catch (error) {
+                console.error('Error loading medicines:', error);
+            }
+        }
+
+        function displayAllMedicines(medicines) {
+            const container = document.getElementById('allMedicinesList');
+            
+            if (medicines.length === 0) {
+                container.innerHTML = '<p class="text-gray-600 dark:text-gray-400">No medicines found.</p>';
+                return;
+            }
+            
+            const grouped = {};
+            medicines.forEach(m => {
+                if (!grouped[m.drug_name]) grouped[m.drug_name] = [];
+                grouped[m.drug_name].push(m);
+            });
+            
+            container.innerHTML = Object.keys(grouped).map(drugName => `
+                <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 mb-4 border border-gray-200 dark:border-gray-600">
+                    <h3 class="font-bold text-lg text-gray-800 dark:text-gray-200 mb-4">${drugName}</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-gray-100 dark:bg-gray-800">
+                                <tr>
+                                    <th class="px-4 py-2 text-left text-gray-700 dark:text-gray-300">Pharmacy</th>
+                                    <th class="px-4 py-2 text-left text-gray-700 dark:text-gray-300">Price</th>
+                                    <th class="px-4 py-2 text-left text-gray-700 dark:text-gray-300">Stock</th>
+                                    <th class="px-4 py-2 text-left text-gray-700 dark:text-gray-300">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${grouped[drugName].map(m => `
+                                    <tr class="border-t border-gray-200 dark:border-gray-600">
+                                        <td class="px-4 py-2 text-gray-700 dark:text-gray-300">${m.pharmacy_name}</td>
+                                        <td class="px-4 py-2 text-green-600 dark:text-green-400">₹${m.price?.toFixed(2)}</td>
+                                        <td class="px-4 py-2">${m.stock}</td>
+                                        <td class="px-4 py-2">
+                                            <button onclick="deleteMedicine('${m.id}')" 
+                                                    class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-xs transition-colors">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function generateReport(type) {
+            const statusEl = document.getElementById('reportsStatus');
+            statusEl.innerHTML = '<div class="text-blue-600 dark:text-blue-400"><i class="fas fa-spinner fa-spin"></i> Generating report...</div>';
+            
+            try {
+                const response = await apiCall(`${API_BASE}/admin/reports/generate-${type}`, {method: 'POST'});
+                if (!response) return;
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    statusEl.innerHTML = `
+                        <div class="bg-green-100 dark:bg-green-900 p-4 rounded-lg mt-4">
+                            <strong>✅ Report generated successfully!</strong><br>
+                            ${data.message || 'Check the reports directory for the generated file.'}
+                        </div>
+                    `;
+                } else {
+                    statusEl.innerHTML = '<div class="text-red-600 dark:text-red-400 mt-4">Error generating report</div>';
+                }
+            } catch (error) {
+                statusEl.innerHTML = `<div class="text-red-600 dark:text-red-400 mt-4">Error: ${error.message}</div>`;
+            }
+        }
+
+        async function loadAIHealth() {
+            if (!authToken) return;
+            
+            try {
+                const response = await apiCall(`${API_BASE}/admin/ai-health`);
+                if (!response) return;
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    displayAIHealth(data);
+                }
+            } catch (error) {
+                console.error('Error loading AI health:', error);
+            }
+        }
+
+        function displayAIHealth(health) {
+            const container = document.getElementById('aiHealthStatus');
+            container.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-blue-50 dark:bg-blue-900 p-4 rounded-lg">
+                        <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Model Stability</h3>
+                        <p class="text-3xl font-bold text-blue-600 dark:text-blue-400">${(health.model_stability || 0).toFixed(1)}%</p>
+                    </div>
+                    <div class="bg-green-50 dark:bg-green-900 p-4 rounded-lg">
+                        <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Data Quality</h3>
+                        <p class="text-3xl font-bold text-green-600 dark:text-green-400">${(health.data_quality || 0).toFixed(1)}%</p>
+                    </div>
+                    <div class="bg-purple-50 dark:bg-purple-900 p-4 rounded-lg">
+                        <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Overall Health</h3>
+                        <p class="text-3xl font-bold text-purple-600 dark:text-purple-400">${(health.overall_health || 0).toFixed(1)}%</p>
+                    </div>
+                </div>
+                <div class="mt-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                    <p class="text-sm text-gray-600 dark:text-gray-400">${health.status || 'AI system is healthy'}</p>
+                </div>
+            `;
+        }
+
+        // Auto-login if token exists
+        window.onload = async () => {
+            const savedToken = localStorage.getItem('adminToken');
+            if (savedToken) {
+                authToken = savedToken;
+                try {
+                    const response = await apiCall(`${API_BASE}/admin/pharmacies`);
+                    if (response && response.ok) {
+                        document.getElementById('loginSection').classList.add('hidden');
+                        document.getElementById('adminPanel').classList.remove('hidden');
+                        loadStats();
+                        loadPharmacies();
+                    } else {
+                        localStorage.removeItem('adminToken');
+                        authToken = null;
+                    }
+                } catch (error) {
+                    localStorage.removeItem('adminToken');
+                    authToken = null;
+                }
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+"""
+Multilingual Support: English and Kannada (ಕನ್ನಡ)
+Translation dictionary for UI elements
+"""
+from typing import Dict
+
+TRANSLATIONS = {
+    'en': {
+        # Header
+        'app_title': 'Medzy',
+        'app_subtitle': 'Smart Medicine Finder with AI-Powered Insights',
+        
+        # Navigation
+        'home': 'Home',
+        'search': 'Search',
+        'admin': 'Admin',
+        'language': 'Language',
+        
+        # Search Section
+        'search_medicines': 'Search Medicines',
+        'your_location': 'Your Location',
+        'get_location': '📍 Get My Location',
+        'latitude': 'Latitude',
+        'longitude': 'Longitude',
+        'medicine_names': 'Medicine Names',
+        'enter_medicines': 'Enter medicine names (comma separated)\nExample: Paracetamol, Amoxicillin',
+        'upload_prescription': '📄 Upload Prescription Image',
+        'processing_image': '📄 Processing image...',
+        'ocr_text': 'OCR Text',
+        'extracting_medicines': '🔍 Extracting medicine names...',
+        'medicines_found': '✅ Found {count} medicine(s)',
+        'no_medicines_detected': '⚠️ No medicines detected. Please enter manually.',
+        'search_radius': 'Search Radius (meters)',
+        'find_pharmacies': '🔍 Find Pharmacies',
+        'show_route': '🗺️ Show Route',
+        'searching': '🔍 Searching...',
+        'searching_pharmacies': '🔍 Searching for pharmacies...',
+        
+        # Results
+        'results': 'Results',
+        'no_pharmacies_found': 'No pharmacies found matching your criteria',
+        'distance_away': '{distance} away',
+        'eta': 'ETA',
+        'avg_price': 'Avg Price',
+        'score': 'Score',
+        'get_directions': '🧭 Get Directions',
+        'available_medicines': 'Available Medicines',
+        'stock': 'Stock',
+        'price_correct': 'Is this price correct?',
+        'yes': 'Yes',
+        'no': 'No',
+        'enter_correct_price': 'Enter correct price',
+        'update': 'Update',
+        'cancel': 'Cancel',
+        'price_updated': 'Price updated successfully!',
+        'price_confirmed': '✓ Price confirmed',
+        
+        # Impact Meter
+        'impact_meter': 'Impact Meter',
+        'rupees_saved': '₹ Saved Today',
+        'eta_reduction': 'ETA ↓',
+        'generic_adoption': 'Generics',
+        'carbon_saved': 'CO₂ ↓',
+        'minutes': 'min',
+        'kg': 'kg',
+        
+        # Features
+        'explainability': 'Why This Recommendation?',
+        'fairness_score': 'Fairness Score',
+        'gov_verified': 'Gov-Verified',
+        'substitutes': 'Generic Substitutes',
+        'save_amount': 'Save ₹{amount}',
+        'forecast': '7-Day Forecast',
+        'trend': 'Trend',
+        'increasing': 'Increasing',
+        'decreasing': 'Decreasing',
+        'stable': 'Stable',
+        
+        # Status
+        'fair': 'Fair',
+        'warning': 'Warning',
+        'unfair': 'Unfair',
+        'verified': 'Verified',
+        'not_verified': 'Not Verified',
+        
+        # Errors
+        'error': 'Error',
+        'please_enter_medicines': 'Please enter medicine names',
+        'please_get_location': 'Please get your location first',
+        'location_not_available': 'Pharmacy location not available',
+        'error_processing_image': '❌ Error processing image',
+        'error_searching': "❌ Error: {message}",
+        'error_updating_price': "Error updating price",
+        
+        # Map
+        'center_on_me': '📍 Center on Me',
+        'your_location_marker': '📍 Your Location',
+        
+        # Admin
+        'admin_panel': 'Admin Panel',
+        'stock_management': 'Stock Management',
+        'reports': 'Reports',
+        'ai_health': 'AI Health',
+        
+        # Common
+        'loading': 'Loading...',
+        'success': 'Success',
+        'failed': 'Failed',
+    },
+    
+    'kn': {
+        # Header
+        'app_title': 'ಮೆಡ್ಜಿ',
+        'app_subtitle': 'AI-ಶಕ್ತಿಯೊಂದಿಗೆ ಸ್ಮಾರ್ಟ್ ಮೆಡಿಸಿನ್ ಫೈಂಡರ್',
+        
+        # Navigation
+        'home': 'ಮುಖಪುಟ',
+        'search': 'ಹುಡುಕಿ',
+        'admin': 'ನಿರ್ವಾಹಕ',
+        'language': 'ಭಾಷೆ',
+        
+        # Search Section
+        'search_medicines': 'ಮದ್ದುಗಳನ್ನು ಹುಡುಕಿ',
+        'your_location': 'ನಿಮ್ಮ ಸ್ಥಳ',
+        'get_location': '📍 ನನ್ನ ಸ್ಥಳವನ್ನು ಪಡೆಯಿರಿ',
+        'latitude': 'ಅಕ್ಷಾಂಶ',
+        'longitude': 'ರೇಖಾಂಶ',
+        'medicine_names': 'ಮದ್ದಿನ ಹೆಸರುಗಳು',
+        'enter_medicines': 'ಮದ್ದಿನ ಹೆಸರುಗಳನ್ನು ನಮೂದಿಸಿ (ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಲಾಗಿದೆ)\nಉದಾಹರಣೆ: ಪ್ಯಾರಸೆಟಮೋಲ್, ಅಮೊಕ್ಸಿಸಿಲಿನ್',
+        'upload_prescription': '📄 ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ ಚಿತ್ರವನ್ನು ಅಪ್ಲೋಡ್ ಮಾಡಿ',
+        'processing_image': '📄 ಚಿತ್ರವನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲಾಗುತ್ತಿದೆ...',
+        'ocr_text': 'OCR ಪಠ್ಯ',
+        'extracting_medicines': '🔍 ಮದ್ದಿನ ಹೆಸರುಗಳನ್ನು ಹೊರತೆಗೆಯಲಾಗುತ್ತಿದೆ...',
+        'medicines_found': '✅ {count} ಮದ್ದು(ಗಳು) ಕಂಡುಬಂದಿದೆ',
+        'no_medicines_detected': '⚠️ ಮದ್ದುಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ದಯವಿಟ್ಟು ಹಸ್ತಚಾಲಿತವಾಗಿ ನಮೂದಿಸಿ.',
+        'search_radius': 'ಹುಡುಕಾಟ ತ್ರಿಜ್ಯ (ಮೀಟರ್)',
+        'find_pharmacies': '🔍 ಫಾರ್ಮಸಿಗಳನ್ನು ಹುಡುಕಿ',
+        'show_route': '🗺️ ಮಾರ್ಗವನ್ನು ತೋರಿಸಿ',
+        'searching': '🔍 ಹುಡುಕಲಾಗುತ್ತಿದೆ...',
+        'searching_pharmacies': '🔍 ಫಾರ್ಮಸಿಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ...',
+        
+        # Results
+        'results': 'ಫಲಿತಾಂಶಗಳು',
+        'no_pharmacies_found': 'ನಿಮ್ಮ ಮಾನದಂಡಕ್ಕೆ ಹೊಂದುವ ಫಾರ್ಮಸಿಗಳು ಕಂಡುಬಂದಿಲ್ಲ',
+        'distance_away': '{distance} ದೂರ',
+        'eta': 'ETA',
+        'avg_price': 'ಸರಾಸರಿ ಬೆಲೆ',
+        'score': 'ಸ್ಕೋರ್',
+        'get_directions': '🧭 ದಿಕ್ಕುಗಳನ್ನು ಪಡೆಯಿರಿ',
+        'available_medicines': 'ಲಭ್ಯವಿರುವ ಮದ್ದುಗಳು',
+        'stock': 'ಸ್ಟಾಕ್',
+        'price_correct': 'ಈ ಬೆಲೆ ಸರಿಯಾಗಿದೆಯೇ?',
+        'yes': 'ಹೌದು',
+        'no': 'ಇಲ್ಲ',
+        'enter_correct_price': 'ಸರಿಯಾದ ಬೆಲೆಯನ್ನು ನಮೂದಿಸಿ',
+        'update': 'ನವೀಕರಿಸಿ',
+        'cancel': 'ರದ್ದುಮಾಡಿ',
+        'price_updated': 'ಬೆಲೆ ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ!',
+        'price_confirmed': '✓ ಬೆಲೆ ದೃಢೀಕರಿಸಲಾಗಿದೆ',
+        
+        # Impact Meter
+        'impact_meter': 'ಪ್ರಭಾವ ಮೀಟರ್',
+        'rupees_saved': '₹ ಇಂದು ಉಳಿಸಲಾಗಿದೆ',
+        'eta_reduction': 'ETA ↓',
+        'generic_adoption': 'ಸಾಮಾನ್ಯ',
+        'carbon_saved': 'CO₂ ↓',
+        'minutes': 'ನಿಮಿಷ',
+        'kg': 'ಕೆಜಿ',
+        
+        # Features
+        'explainability': 'ಈ ಶಿಫಾರಸು ಏಕೆ?',
+        'fairness_score': 'ನ್ಯಾಯಸಮ್ಮತ ಸ್ಕೋರ್',
+        'gov_verified': 'ಸರ್ಕಾರ-ದೃಢೀಕೃತ',
+        'substitutes': 'ಸಾಮಾನ್ಯ ಪರ್ಯಾಯಗಳು',
+        'save_amount': '₹{amount} ಉಳಿಸಿ',
+        'forecast': '7-ದಿನದ ಮುನ್ಸೂಚನೆ',
+        'trend': 'ಪ್ರವೃತ್ತಿ',
+        'increasing': 'ಹೆಚ್ಚುತ್ತಿದೆ',
+        'decreasing': 'ಕಡಿಮೆಯಾಗುತ್ತಿದೆ',
+        'stable': 'ಸ್ಥಿರ',
+        
+        # Status
+        'fair': 'ನ್ಯಾಯಸಮ್ಮತ',
+        'warning': 'ಎಚ್ಚರಿಕೆ',
+        'unfair': 'ಅನ್ಯಾಯ',
+        'verified': 'ದೃಢೀಕರಿಸಲಾಗಿದೆ',
+        'not_verified': 'ದೃಢೀಕರಿಸಲಾಗಿಲ್ಲ',
+        
+        # Errors
+        'error': 'ದೋಷ',
+        'please_enter_medicines': 'ದಯವಿಟ್ಟು ಮದ್ದಿನ ಹೆಸರುಗಳನ್ನು ನಮೂದಿಸಿ',
+        'please_get_location': 'ದಯವಿಟ್ಟು ಮೊದಲು ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಪಡೆಯಿರಿ',
+        'location_not_available': 'ಫಾರ್ಮಸಿ ಸ್ಥಳ ಲಭ್ಯವಿಲ್ಲ',
+        'error_processing_image': '❌ ಚಿತ್ರವನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸುವಲ್ಲಿ ದೋಷ',
+        'error_searching': '❌ ದೋಷ: {message}',
+        'error_updating_price': 'ಬೆಲೆಯನ್ನು ನವೀಕರಿಸುವಲ್ಲಿ ದೋಷ',
+        
+        # Map
+        'center_on_me': '📍 ನನ್ನ ಮೇಲೆ ಕೇಂದ್ರೀಕರಿಸಿ',
+        'your_location_marker': '📍 ನಿಮ್ಮ ಸ್ಥಳ',
+        
+        # Admin
+        'admin_panel': 'ನಿರ್ವಾಹಕ ಫಲಕ',
+        'stock_management': 'ಸ್ಟಾಕ್ ನಿರ್ವಹಣೆ',
+        'reports': 'ವರದಿಗಳು',
+        'ai_health': 'AI ಆರೋಗ್ಯ',
+        
+        # Common
+        'loading': 'ಲೋಡ್ ಆಗುತ್ತಿದೆ...',
+        'success': 'ಯಶಸ್ಸು',
+        'failed': 'ವಿಫಲವಾಗಿದೆ',
+    }
+}
+
+
+def get_translation(lang: str, key: str, **kwargs) -> str:
+    """Get translation for a key in the specified language"""
+    translations = TRANSLATIONS.get(lang, TRANSLATIONS['en'])
+    text = translations.get(key, key)
+    
+    # Format with kwargs if provided
+    if kwargs:
+        try:
+            text = text.format(**kwargs)
+        except KeyError:
+            pass
+    
+    return text
+
+
+def get_all_translations(lang: str) -> Dict[str, str]:
+    """Get all translations for a language"""
+    return TRANSLATIONS.get(lang, TRANSLATIONS['en'])
+

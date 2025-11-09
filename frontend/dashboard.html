@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy Dashboard - Medzy</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <style>
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-cyan-100 dark:from-gray-900 dark:to-gray-800 transition-colors duration-300 min-h-screen">
+    
+    <!-- Login Section -->
+    <div id="loginSection" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-8 max-w-md w-full">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-2">🏥 Pharmacy Staff</h1>
+                <p class="text-gray-600 dark:text-gray-400">Medzy Dashboard</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Username</label>
+                    <input type="text" id="username" 
+                           class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-blue-500"
+                           placeholder="Enter username">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Password</label>
+                    <input type="password" id="password" 
+                           class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-blue-500"
+                           placeholder="Enter password">
+                </div>
+                <button onclick="login()" 
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-lg font-semibold transition-colors">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div id="loginError" class="text-red-600 dark:text-red-400 text-sm mt-2 text-center"></div>
+                <div class="text-center mt-4">
+                    <a href="/" class="text-blue-600 dark:text-blue-400 hover:underline text-sm">← Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Panel -->
+    <div id="dashboardPanel" class="hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-cyan-600 dark:from-blue-800 dark:to-cyan-800 text-white shadow-lg">
+            <div class="container mx-auto px-4 py-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold mb-2">🏥 Pharmacy Dashboard</h1>
+                        <p class="opacity-90" id="pharmacyName">Welcome back!</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="/" class="bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-300 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                        <button onclick="logout()" 
+                                class="bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-300 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="container mx-auto px-4 py-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm font-medium">Total Medicines</p>
+                            <p class="text-3xl font-bold text-gray-800 dark:text-gray-200 mt-2" id="totalMedicines">0</p>
+                        </div>
+                        <div class="bg-blue-100 dark:bg-blue-900 p-4 rounded-full">
+                            <i class="fas fa-pills text-blue-600 dark:text-blue-300 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm font-medium">In Stock</p>
+                            <p class="text-3xl font-bold text-green-600 dark:text-green-400 mt-2" id="inStock">0</p>
+                        </div>
+                        <div class="bg-green-100 dark:bg-green-900 p-4 rounded-full">
+                            <i class="fas fa-check-circle text-green-600 dark:text-green-300 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm font-medium">Low Stock</p>
+                            <p class="text-3xl font-bold text-yellow-600 dark:text-yellow-400 mt-2" id="lowStock">0</p>
+                        </div>
+                        <div class="bg-yellow-100 dark:bg-yellow-900 p-4 rounded-full">
+                            <i class="fas fa-exclamation-triangle text-yellow-600 dark:text-yellow-300 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm font-medium">Out of Stock</p>
+                            <p class="text-3xl font-bold text-red-600 dark:text-red-400 mt-2" id="outOfStock">0</p>
+                        </div>
+                        <div class="bg-red-100 dark:bg-red-900 p-4 rounded-full">
+                            <i class="fas fa-times-circle text-red-600 dark:text-red-300 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        <!-- Tabs -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg mb-6">
+            <div class="flex flex-wrap border-b border-gray-200 dark:border-gray-700">
+                <button onclick="switchTab('inventory')" 
+                        class="tab-btn px-6 py-4 font-semibold text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 border-b-2 border-transparent hover:border-blue-500 transition-colors active">
+                    <i class="fas fa-boxes"></i> Inventory
+                </button>
+                <button onclick="switchTab('add')" 
+                        class="tab-btn px-6 py-4 font-semibold text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 border-b-2 border-transparent hover:border-blue-500 transition-colors">
+                    <i class="fas fa-plus-circle"></i> Add Medicine
+                </button>
+                <button onclick="switchTab('profile')" 
+                        class="tab-btn px-6 py-4 font-semibold text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 border-b-2 border-transparent hover:border-blue-500 transition-colors">
+                    <i class="fas fa-user"></i> Profile
+                </button>
+            </div>
+        </div>
+
+            <!-- Inventory Tab -->
+            <div id="inventoryTab" class="tab-content active">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200">
+                            <i class="fas fa-boxes"></i> Medicine Inventory
+                        </h2>
+                        <button onclick="loadInventory()" 
+                                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div id="inventoryList" class="space-y-4">
+                        <p class="text-gray-600 dark:text-gray-400 text-center py-8">Loading inventory...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Medicine Tab -->
+            <div id="addTab" class="tab-content">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-6">
+                        <i class="fas fa-plus-circle"></i> Add New Medicine
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Medicine Name *</label>
+                            <input type="text" id="newMedicineName" placeholder="e.g., Paracetamol 500mg" 
+                                   class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Price (₹) *</label>
+                            <input type="number" id="newMedicinePrice" placeholder="0.00" step="0.01" min="0"
+                                   class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Stock Quantity *</label>
+                            <input type="number" id="newMedicineStock" placeholder="0" min="0"
+                                   class="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="addMedicine()" 
+                                    class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-lg font-semibold transition-colors">
+                                <i class="fas fa-plus"></i> Add Medicine
+                            </button>
+                        </div>
+                    </div>
+                    <div id="addMedicineMessage" class="mt-4"></div>
+                </div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div id="profileTab" class="tab-content">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-6">
+                        <i class="fas fa-user"></i> Pharmacy Profile
+                    </h2>
+                    <div id="profileInfo" class="space-y-4">
+                        <p class="text-gray-600 dark:text-gray-400 text-center py-8">Loading profile...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+        let userToken = localStorage.getItem('pharmacyToken');
+        let currentUser = null;
+        let pharmacyId = null;
+
+        // Check for existing session
+        window.onload = function() {
+            if (userToken) {
+                // Verify token is still valid
+                loadProfile();
+            }
+        };
+
+        async function apiCall(endpoint, method = 'GET', body = null) {
+            const headers = {
+                'Content-Type': 'application/json'
+            };
+            if (userToken) {
+                headers['Authorization'] = `Bearer ${userToken}`;
+            }
+            
+            const options = {
+                method,
+                headers
+            };
+            
+            if (body) {
+                options.body = JSON.stringify(body);
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}${endpoint}`, options);
+                if (response.status === 401) {
+                    logout();
+                    throw new Error('Session expired. Please login again.');
+                }
+                return await response.json();
+            } catch (error) {
+                console.error('API call error:', error);
+                throw error;
+            }
+        }
+
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+            
+            if (!username || !password) {
+                errorDiv.textContent = 'Please enter username and password';
+                return;
+            }
+            
+            try {
+                const response = await apiCall('/login', 'POST', { username, password });
+                
+                if (response.token && response.user) {
+                    // Check if user is pharmacy staff or admin
+                    if (response.user.role === 'pharmacy' || response.user.role === 'admin') {
+                        userToken = response.token;
+                        currentUser = response.user;
+                        pharmacyId = response.user.pharmacy_id || null;
+                        
+                        localStorage.setItem('pharmacyToken', userToken);
+                        localStorage.setItem('pharmacyUser', JSON.stringify(currentUser));
+                        
+                        document.getElementById('loginSection').classList.add('hidden');
+                        document.getElementById('dashboardPanel').classList.remove('hidden');
+                        
+                        loadDashboard();
+                    } else {
+                        errorDiv.textContent = 'Access denied. Pharmacy staff or admin access required.';
+                    }
+                } else {
+                    errorDiv.textContent = 'Invalid credentials';
+                }
+            } catch (error) {
+                errorDiv.textContent = error.message || 'Login failed. Please try again.';
+            }
+        }
+
+        function logout() {
+            userToken = null;
+            currentUser = null;
+            pharmacyId = null;
+            localStorage.removeItem('pharmacyToken');
+            localStorage.removeItem('pharmacyUser');
+            
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('dashboardPanel').classList.add('hidden');
+            
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(`${tabName}Tab`).classList.add('active');
+            
+            // Update active button
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-blue-500', 'text-blue-600', 'dark:text-blue-400');
+            });
+            event.target.classList.add('active', 'border-blue-500', 'text-blue-600', 'dark:text-blue-400');
+        }
+
+        async function loadDashboard() {
+            if (!userToken) return;
+            
+            // Load profile first to get pharmacy info
+            await loadProfile();
+            await loadInventory();
+        }
+
+        async function loadProfile() {
+            try {
+                // Get pharmacy ID from user or session
+                if (currentUser && currentUser.pharmacy_id) {
+                    pharmacyId = currentUser.pharmacy_id;
+                }
+                
+                // Try to get pharmacy info
+                try {
+                    const pharmacy = await apiCall(`/pharmacy/my-pharmacy`);
+                    
+                    if (pharmacy && !pharmacy.error) {
+                        pharmacyId = pharmacy.id; // Update pharmacy ID from response
+                        document.getElementById('pharmacyName').textContent = pharmacy.name || 'Pharmacy Dashboard';
+                        
+                        const profileInfo = document.getElementById('profileInfo');
+                        profileInfo.innerHTML = `
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Pharmacy Name</label>
+                                    <p class="text-lg font-semibold text-gray-800 dark:text-gray-200">${pharmacy.name || 'N/A'}</p>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Address</label>
+                                    <p class="text-lg text-gray-800 dark:text-gray-200">${pharmacy.address || 'N/A'}</p>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Phone</label>
+                                    <p class="text-lg text-gray-800 dark:text-gray-200">${pharmacy.phone || 'N/A'}</p>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Location</label>
+                                    <p class="text-lg text-gray-800 dark:text-gray-200">${pharmacy.lat ? `${pharmacy.lat.toFixed(6)}, ${pharmacy.lon.toFixed(6)}` : 'N/A'}</p>
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4">User Information</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Username</label>
+                                        <p class="text-lg text-gray-800 dark:text-gray-200">${currentUser.username || 'N/A'}</p>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Role</label>
+                                        <p class="text-lg text-gray-800 dark:text-gray-200">${currentUser.role || 'N/A'}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        throw new Error('Pharmacy not found');
+                    }
+                } catch (error) {
+                    // No pharmacy ID - show user info only
+                    document.getElementById('pharmacyName').textContent = `Welcome, ${currentUser.username || 'User'}!`;
+                    const profileInfo = document.getElementById('profileInfo');
+                    profileInfo.innerHTML = `
+                        <div class="text-center py-8">
+                            <p class="text-gray-600 dark:text-gray-400 mb-4">No pharmacy assigned to your account.</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-500">Please contact an administrator to assign a pharmacy.</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+
+        async function loadInventory() {
+            try {
+                // Try to get pharmacy ID if not set
+                if (!pharmacyId) {
+                    try {
+                        const pharmacy = await apiCall('/pharmacy/my-pharmacy');
+                        pharmacyId = pharmacy.id;
+                    } catch (error) {
+                        document.getElementById('inventoryList').innerHTML = `
+                            <p class="text-gray-600 dark:text-gray-400 text-center py-8">No pharmacy assigned. Cannot load inventory.</p>
+                        `;
+                        return;
+                    }
+                }
+                
+                const data = await apiCall(`/pharmacy/my-medicines`);
+                const medicines = data.medicines || [];
+                if (data.pharmacy_id && !pharmacyId) {
+                    pharmacyId = data.pharmacy_id;
+                }
+                
+                updateStats(medicines);
+                
+                if (medicines.length === 0) {
+                    document.getElementById('inventoryList').innerHTML = `
+                        <p class="text-gray-600 dark:text-gray-400 text-center py-8">No medicines in inventory. Add your first medicine!</p>
+                    `;
+                    return;
+                }
+                
+                document.getElementById('inventoryList').innerHTML = medicines.map(med => {
+                    const stockClass = med.stock > 10 ? 'text-green-600 dark:text-green-400' : 
+                                     med.stock > 0 ? 'text-yellow-600 dark:text-yellow-400' : 
+                                     'text-red-600 dark:text-red-400';
+                    const stockIcon = med.stock > 10 ? 'fa-check-circle' : 
+                                    med.stock > 0 ? 'fa-exclamation-triangle' : 
+                                    'fa-times-circle';
+                    
+                    return `
+                        <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start">
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-800 dark:text-gray-200 text-lg">${med.drug_name || 'Unknown'}</h3>
+                                    <div class="mt-2 space-y-1">
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                                            <i class="fas fa-rupee-sign"></i> Price: <span class="font-semibold">₹${(med.price || 0).toFixed(2)}</span>
+                                        </p>
+                                        <p class="text-sm ${stockClass}">
+                                            <i class="fas ${stockIcon}"></i> Stock: <span class="font-semibold">${med.stock || 0} units</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 ml-4">
+                                    <button onclick="updateStock('${med.id}', '${med.drug_name}', ${med.price}, ${med.stock})" 
+                                            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition-colors">
+                                        <i class="fas fa-edit"></i> Update
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('Error loading inventory:', error);
+                document.getElementById('inventoryList').innerHTML = `
+                    <p class="text-red-600 dark:text-red-400 text-center py-8">Error loading inventory: ${error.message}</p>
+                `;
+            }
+        }
+
+        function updateStats(medicines) {
+            const total = medicines.length;
+            const inStock = medicines.filter(m => m.stock > 10).length;
+            const lowStock = medicines.filter(m => m.stock > 0 && m.stock <= 10).length;
+            const outOfStock = medicines.filter(m => m.stock === 0).length;
+            
+            document.getElementById('totalMedicines').textContent = total;
+            document.getElementById('inStock').textContent = inStock;
+            document.getElementById('lowStock').textContent = lowStock;
+            document.getElementById('outOfStock').textContent = outOfStock;
+        }
+
+        function updateStock(medId, name, currentPrice, currentStock) {
+            const newPrice = prompt(`Update price for ${name}:`, currentPrice);
+            if (newPrice === null) return;
+            
+            const newStock = prompt(`Update stock for ${name}:`, currentStock);
+            if (newStock === null) return;
+            
+            const price = parseFloat(newPrice);
+            const stock = parseInt(newStock);
+            
+            if (isNaN(price) || price < 0) {
+                alert('Invalid price');
+                return;
+            }
+            
+            if (isNaN(stock) || stock < 0) {
+                alert('Invalid stock quantity');
+                return;
+            }
+            
+            apiCall('/pharmacy/update-medicine', 'PUT', {
+                medical_id: medId,
+                price: price,
+                stock: stock
+            }).then(response => {
+                alert('Medicine updated successfully!');
+                loadInventory();
+            }).catch(error => {
+                alert(`Error updating medicine: ${error.message}`);
+            });
+        }
+
+        async function addMedicine() {
+            if (!pharmacyId) {
+                alert('No pharmacy assigned. Cannot add medicine.');
+                return;
+            }
+            
+            const name = document.getElementById('newMedicineName').value.trim();
+            const price = parseFloat(document.getElementById('newMedicinePrice').value);
+            const stock = parseInt(document.getElementById('newMedicineStock').value);
+            const messageDiv = document.getElementById('addMedicineMessage');
+            
+            if (!name) {
+                messageDiv.innerHTML = '<p class="text-red-600 dark:text-red-400">Please enter medicine name</p>';
+                return;
+            }
+            
+            if (isNaN(price) || price < 0) {
+                messageDiv.innerHTML = '<p class="text-red-600 dark:text-red-400">Please enter a valid price</p>';
+                return;
+            }
+            
+            if (isNaN(stock) || stock < 0) {
+                messageDiv.innerHTML = '<p class="text-red-600 dark:text-red-400">Please enter a valid stock quantity</p>';
+                return;
+            }
+            
+            try {
+                // First get pharmacy ID if not set
+                if (!pharmacyId) {
+                    try {
+                        const pharmacy = await apiCall('/pharmacy/my-pharmacy');
+                        pharmacyId = pharmacy.id;
+                    } catch (error) {
+                        messageDiv.innerHTML = '<p class="text-red-600 dark:text-red-400">No pharmacy assigned. Cannot add medicine.</p>';
+                        return;
+                    }
+                }
+                
+                const response = await apiCall('/pharmacy/add-medicine', 'POST', {
+                    pharmacy_id: pharmacyId,
+                    drug_name: name,
+                    price: price,
+                    stock: stock
+                });
+                
+                messageDiv.innerHTML = '<p class="text-green-600 dark:text-green-400">Medicine added successfully!</p>';
+                document.getElementById('newMedicineName').value = '';
+                document.getElementById('newMedicinePrice').value = '';
+                document.getElementById('newMedicineStock').value = '';
+                
+                // Reload inventory after a delay
+                setTimeout(() => {
+                    loadInventory();
+                    switchTab('inventory');
+                }, 1000);
+            } catch (error) {
+                messageDiv.innerHTML = `<p class="text-red-600 dark:text-red-400">Error: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
+
